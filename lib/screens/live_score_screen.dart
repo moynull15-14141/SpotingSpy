@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/live_score_provider.dart';
-import 'score_detail_screen.dart';
+// import 'score_detail_screen.dart';
 
 class LiveScoreScreen extends StatefulWidget {
   const LiveScoreScreen({super.key});
@@ -214,14 +214,7 @@ class _LiveScoreScreenState extends State<LiveScoreScreen> {
     final isUpcoming = match.statusShort == 'Upcoming';
 
     return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => ScoreDetailScreen(matchId: match.id),
-          ),
-        );
-      },
+      onTap: null, // Disabled: No action on tap
       child: Card(
         margin: const EdgeInsets.only(bottom: 12),
         elevation: 2,

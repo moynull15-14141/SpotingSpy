@@ -415,11 +415,11 @@ class APIService {
 
       await Future.delayed(const Duration(milliseconds: 300));
 
-      // Mock detailed match data
-      final mockDetail = MatchDetail(
-        matchId: matchId,
-        match: LiveMatch(
-          id: matchId,
+      // Mock detailed match data for all match IDs
+      LiveMatch match;
+      if (matchId == '1') {
+        match = LiveMatch(
+          id: '1',
           title: 'India vs Australia',
           sport: 'Cricket',
           status: 'Live',
@@ -438,50 +438,130 @@ class APIService {
           team2Logo: '🇦🇺',
           sportIcon: '🏏',
           runRate: 10,
-        ),
-        ballUpdates: [
-          BallByBallUpdate(
-            ball: 3,
-            over: 15,
-            bowler: 'Pat Cummins',
-            batter: 'Virat Kohli',
-            runs: 2,
-            description: 'Scored 2 runs off the bowler',
-          ),
-          BallByBallUpdate(
-            ball: 2,
-            over: 15,
-            bowler: 'Pat Cummins',
-            batter: 'Virat Kohli',
-            runs: 0,
-            description: 'Defended the ball',
-          ),
-        ],
-        team1Lineup: TeamLineup(
-          teamName: 'India',
-          players: [
-            'Virat Kohli',
-            'Rohit Sharma',
-            'KL Rahul',
-            'Suryakumar Yadav'
-          ],
-          captain: 'Rohit Sharma',
-          wicketkeeper: 'Rishabh Pant',
-        ),
-        team2Lineup: TeamLineup(
-          teamName: 'Australia',
-          players: [
-            'David Warner',
-            'Steve Smith',
-            'Marnus Labuschagne',
-            'Cameron Green'
-          ],
-          captain: 'Pat Cummins',
-          wicketkeeper: 'Alex Carey',
-        ),
-        venue: 'Sydney Cricket Ground, Sydney',
-        tossInfo: 'India won the toss and chose to bat',
-        condition: 'Clear, Temperature: 25°C',
+        );
+      } else if (matchId == '2') {
+        match = LiveMatch(
+          id: '2',
+          title: 'Manchester United vs Liverpool',
+          sport: 'Football',
+          status: 'Live',
+          statusShort: 'Live',
+          score1: '2',
+          score2: '1',
+          team1: 'Manchester United',
+          team2: 'Liverpool',
+          overs: null,
+          inning: null,
+          league: 'Premier League',
+          venue: 'Old Trafford',
+          matchType: 'League Match',
+          startTime: DateTime.now(),
+          team1Logo: '🇬🇧',
+          team2Logo: '🇬🇧',
+          sportIcon: '⚽',
+          runRate: 0,
+        );
+      } else if (matchId == '3') {
+        match = LiveMatch(
+          id: '3',
+          title: 'Djokovic vs Alcaraz',
+          sport: 'Tennis',
+          status: 'Upcoming',
+          statusShort: 'Upcoming',
+          score1: '0',
+          score2: '0',
+          team1: 'Novak Djokovic',
+          team2: 'Carlos Alcaraz',
+          overs: null,
+          inning: null,
+          league: 'Wimbledon Championships',
+          venue: 'Centre Court, Wimbledon',
+          matchType: 'Grand Slam',
+          startTime: DateTime.now().add(const Duration(hours: 2)),
+          team1Logo: '🇷🇸',
+          team2Logo: '🇪🇸',
+          sportIcon: '🎾',
+          runRate: 0,
+        );
+      } else {
+        // Unknown match, return minimal mock
+        match = LiveMatch(
+          id: matchId,
+          title: 'Unknown Match',
+          sport: 'Unknown',
+          status: 'Upcoming',
+          statusShort: 'Upcoming',
+          score1: '-',
+          score2: '-',
+          team1: 'Team 1',
+          team2: 'Team 2',
+          overs: null,
+          inning: null,
+          league: 'Unknown League',
+          venue: null,
+          matchType: null,
+          startTime: DateTime.now(),
+          team1Logo: '',
+          team2Logo: '',
+          sportIcon: '⚽',
+          runRate: 0,
+        );
+      }
+
+      final mockDetail = MatchDetail(
+        matchId: matchId,
+        match: match,
+        ballUpdates: match.sport == 'Cricket'
+            ? [
+                BallByBallUpdate(
+                  ball: 3,
+                  over: 15,
+                  bowler: 'Pat Cummins',
+                  batter: 'Virat Kohli',
+                  runs: 2,
+                  description: 'Scored 2 runs off the bowler',
+                ),
+                BallByBallUpdate(
+                  ball: 2,
+                  over: 15,
+                  bowler: 'Pat Cummins',
+                  batter: 'Virat Kohli',
+                  runs: 0,
+                  description: 'Defended the ball',
+                ),
+              ]
+            : [],
+        team1Lineup: match.sport == 'Cricket'
+            ? TeamLineup(
+                teamName: 'India',
+                players: [
+                  'Virat Kohli',
+                  'Rohit Sharma',
+                  'KL Rahul',
+                  'Suryakumar Yadav'
+                ],
+                captain: 'Rohit Sharma',
+                wicketkeeper: 'Rishabh Pant',
+              )
+            : null,
+        team2Lineup: match.sport == 'Cricket'
+            ? TeamLineup(
+                teamName: 'Australia',
+                players: [
+                  'David Warner',
+                  'Steve Smith',
+                  'Marnus Labuschagne',
+                  'Cameron Green'
+                ],
+                captain: 'Pat Cummins',
+                wicketkeeper: 'Alex Carey',
+              )
+            : null,
+        venue: match.venue ?? '',
+        tossInfo: match.sport == 'Cricket'
+            ? 'India won the toss and chose to bat'
+            : null,
+        condition: match.sport == 'Cricket' ? 'Clear, Temperature: 25°C' : null,
       );
 
       _logger.d('Match detail fetched for: $matchId');

@@ -175,7 +175,21 @@ class _ScoreDetailScreenState extends State<ScoreDetailScreen> {
   }
 
   Widget _buildMatchHeader(BuildContext context, var match) {
+    if (match == null) {
+      return const Center(child: Text('No match data available'));
+    }
     final isLive = match.statusShort == 'Live';
+
+    // Defensive: fallback for missing fields
+    final team1 = match.team1 ?? 'Team 1';
+    final team2 = match.team2 ?? 'Team 2';
+    final score1 = match.score1 ?? '-';
+    final score2 = match.score2 ?? '-';
+    final team1Logo = match.team1Logo ?? '';
+    final team2Logo = match.team2Logo ?? '';
+    final matchType = match.matchType ?? '';
+    final league = match.league ?? '';
+    final statusShort = match.statusShort ?? '';
 
     return Card(
       elevation: 2,
@@ -213,7 +227,7 @@ class _ScoreDetailScreenState extends State<ScoreDetailScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '${match.matchType} • ${match.league}',
+                  '$matchType • $league',
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
                         fontFamily: 'Roboto',
                         fontWeight: FontWeight.w500,
@@ -227,7 +241,7 @@ class _ScoreDetailScreenState extends State<ScoreDetailScreen> {
                   decoration: BoxDecoration(
                     color: isLive
                         ? Colors.red
-                        : match.statusShort == 'Upcoming'
+                        : statusShort == 'Upcoming'
                             ? Colors.orange
                             : Colors.green,
                     borderRadius: BorderRadius.circular(20),
@@ -246,7 +260,7 @@ class _ScoreDetailScreenState extends State<ScoreDetailScreen> {
                           margin: const EdgeInsets.only(right: 4),
                         ),
                       Text(
-                        match.statusShort,
+                        statusShort,
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
                               color: Colors.white,
                               fontWeight: FontWeight.w600,
@@ -268,12 +282,12 @@ class _ScoreDetailScreenState extends State<ScoreDetailScreen> {
                 Column(
                   children: [
                     Text(
-                      match.team1Logo,
+                      team1Logo,
                       style: const TextStyle(fontSize: 28),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      match.team1,
+                      team1,
                       textAlign: TextAlign.center,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -284,7 +298,7 @@ class _ScoreDetailScreenState extends State<ScoreDetailScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      match.score1,
+                      score1,
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
                             fontFamily: 'Poppins',
                             fontWeight: FontWeight.w800,
@@ -308,12 +322,12 @@ class _ScoreDetailScreenState extends State<ScoreDetailScreen> {
                 Column(
                   children: [
                     Text(
-                      match.team2Logo,
+                      team2Logo,
                       style: const TextStyle(fontSize: 28),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      match.team2,
+                      team2,
                       textAlign: TextAlign.center,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -324,7 +338,7 @@ class _ScoreDetailScreenState extends State<ScoreDetailScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      match.score2,
+                      score2,
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
                             fontFamily: 'Poppins',
                             fontWeight: FontWeight.w800,
@@ -338,7 +352,7 @@ class _ScoreDetailScreenState extends State<ScoreDetailScreen> {
               ],
             ),
 
-            if (match.overs != null) ...[
+            if (match.overs != null && match.overs != '') ...[
               const SizedBox(height: 16),
               Text(
                 'Overs: ${match.overs}',
