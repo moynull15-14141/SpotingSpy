@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/live_score_model.dart';
+import '../models/game_type_model.dart';
 import '../services/api_service.dart';
 import '../services/error_handler.dart';
 
@@ -9,6 +10,10 @@ class LiveScoreProvider extends ChangeNotifier {
   List<LiveMatch> _liveMatches = [];
   List<LiveMatch> _searchResults = [];
   MatchDetail? _selectedMatchDetail;
+
+  // Game types for selection screen
+  List<GameType> _gameTypes = [];
+  bool _isLoadingGameTypes = false;
 
   bool _isLoading = false;
   bool _isSearching = false;
@@ -26,6 +31,59 @@ class LiveScoreProvider extends ChangeNotifier {
   bool get isLoadingDetails => _isLoadingDetails;
   String? get error => _error;
   String get searchQuery => _searchQuery;
+
+  // Game types getters
+  List<GameType> get gameTypes => _gameTypes;
+  bool get isLoadingGameTypes => _isLoadingGameTypes;
+  // Fetch game types for selection screen
+  Future<void> fetchGameTypes() async {
+    _isLoadingGameTypes = true;
+    notifyListeners();
+    try {
+      // TODO: Replace with real API call for game types
+      await Future.delayed(const Duration(milliseconds: 500));
+      _gameTypes = [
+        GameType(
+          id: 'cricket',
+          name: 'Cricket',
+          icon: '',
+          emoji: '🏏',
+          color: '#4CAF50',
+          liveMatches: 5,
+          completedMatches: 10,
+          upcomingMatches: 3,
+          description: 'Cricket matches',
+        ),
+        GameType(
+          id: 'football',
+          name: 'Football',
+          icon: '',
+          emoji: '⚽',
+          color: '#2196F3',
+          liveMatches: 2,
+          completedMatches: 8,
+          upcomingMatches: 4,
+          description: 'Football matches',
+        ),
+        GameType(
+          id: 'tennis',
+          name: 'Tennis',
+          icon: '',
+          emoji: '🎾',
+          color: '#FF9800',
+          liveMatches: 1,
+          completedMatches: 6,
+          upcomingMatches: 2,
+          description: 'Tennis matches',
+        ),
+      ];
+      _isLoadingGameTypes = false;
+      notifyListeners();
+    } catch (e) {
+      _isLoadingGameTypes = false;
+      notifyListeners();
+    }
+  }
 
   // Fetch live scores for all sports
   Future<void> fetchLiveScores() async {
